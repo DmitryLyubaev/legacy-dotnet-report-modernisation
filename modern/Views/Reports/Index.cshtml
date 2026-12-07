@@ -1,0 +1,53 @@
+@model InvoiceLab.Mvc.Controllers.ReportView
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monthly invoice report | MVC</title>
+    <link rel="stylesheet" href="/report.css">
+</head>
+<body>
+<main>
+    <header>
+        <p class="platform">ASP.NET Core MVC <span>.NET 10</span></p>
+        <h1>Monthly invoice report</h1>
+    </header>
+    <form method="get" action="/">
+        <label for="month">Invoice month</label>
+        <input type="month" id="month" name="month" value="@Model.SelectedMonth" required>
+        <button type="submit">Run report</button>
+    </form>
+    @if (Model.Report is null)
+    {
+        <p role="alert" class="message">Choose a month in YYYY-MM format.</p>
+    }
+    else
+    {
+        <section aria-label="Report results">
+            <dl class="summary">
+                <div><dt>Invoices</dt><dd><output id="invoice-count">@Model.Report.Lines.Count</output></dd></div>
+                <div><dt>Total (AUD)</dt><dd><output id="invoice-total">@Model.Report.TotalText</output></dd></div>
+            </dl>
+            <div class="table-wrap">
+                <table id="invoice-rows">
+                    <thead>
+                        <tr><th scope="col">Invoice</th><th scope="col">Issued at</th><th scope="col">Customer</th><th scope="col">Amount (AUD)</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var line in Model.Report.Lines)
+                    {
+                        <tr><td>@line.Number</td><td>@line.DateText</td><td>@line.Customer</td><td>@line.AmountText</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            @if (Model.Report.Lines.Count == 0)
+            {
+                <p class="message">No invoices for this month.</p>
+            }
+        </section>
+    }
+</main>
+</body>
+</html>

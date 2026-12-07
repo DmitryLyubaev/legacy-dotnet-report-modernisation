@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1220.3">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="SELECT InvoiceNumber, InvoiceDate, CustomerName, Amount&#xA;FROM dbo.Invoices&#xA;WHERE YEAR(InvoiceDate) = @Year&#xA;  AND MONTH(InvoiceDate) = @Month&#xA;ORDER BY InvoiceDate, InvoiceNumber" StatementId="1" StatementCompId="1" StatementType="SELECT" StatementSqlHandle="0x0900332D0A99FC08F46531D96E9019A979120000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="1" RetrievedFromCache="true" StatementSubTreeCost="0.968843" StatementEstRows="69.1377" SecurityPolicyApplied="false" StatementOptmLevel="TRIVIAL" QueryHash="0x3C3B72A8DD43C996" QueryPlanHash="0xD4069E872C4BBC57" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"></StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="0" NonParallelPlanReason="NoParallelPlansInDesktopOrExpressEdition" CachedPlanSize="24" CompileTime="8" CompileCPU="5" CompileMemory="176">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0"></MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="208973" EstimatedPagesCached="104486" EstimatedAvailableDegreeOfParallelism="4" MaxCompileMemory="3357496"></OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-07T14:18:14.31" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Invoices_InvoiceDate_InvoiceNumber]" Table="[Invoices]" Schema="[dbo]" Database="[LegacyDotNetInvoiceLab]"></StatisticsInfo>
+            </OptimizerStatsUsage>
+            <TraceFlags IsCompileTime="1">
+              <TraceFlag Value="8017" Scope="Global"></TraceFlag>
+            </TraceFlags>
+            <TraceFlags IsCompileTime="0">
+              <TraceFlag Value="8017" Scope="Global"></TraceFlag>
+            </TraceFlags>
+            <WaitStats>
+              <Wait WaitType="MEMORY_ALLOCATION_EXT" WaitTimeMs="6" WaitCount="1174"></Wait>
+              <Wait WaitType="PAGEIOLATCH_SH" WaitTimeMs="4" WaitCount="17"></Wait>
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="29" CpuTime="26"></QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="69.1377" EstimatedRowsRead="100005" EstimateIO="0.858681" EstimateCPU="0.110163" AvgRowSize="141" EstimatedTotalSubtreeCost="0.968843" TableCardinality="100005" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="InvoiceNumber"></ColumnReference>
+                <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="InvoiceDate"></ColumnReference>
+                <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="CustomerName"></ColumnReference>
+                <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="Amount"></ColumnReference>
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="3" Batches="0" ActualElapsedms="29" ActualCPUms="26" ActualScans="1" ActualLogicalReads="1165" ActualPhysicalReads="3" ActualReadAheads="1161" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="100005" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+              </RunTimeInformation>
+              <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="InvoiceNumber"></ColumnReference>
+                  </DefinedValue>
+                  <DefinedValue>
+                    <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="InvoiceDate"></ColumnReference>
+                  </DefinedValue>
+                  <DefinedValue>
+                    <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="CustomerName"></ColumnReference>
+                  </DefinedValue>
+                  <DefinedValue>
+                    <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="Amount"></ColumnReference>
+                  </DefinedValue>
+                </DefinedValues>
+                <Object Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Index="[IX_Invoices_InvoiceDate_InvoiceNumber]" IndexKind="NonClustered" Storage="RowStore"></Object>
+                <Predicate>
+                  <ScalarOperator ScalarString="datepart(year,[LegacyDotNetInvoiceLab].[dbo].[Invoices].[InvoiceDate])=[@Year] AND datepart(month,[LegacyDotNetInvoiceLab].[dbo].[Invoices].[InvoiceDate])=[@Month]">
+                    <Logical Operation="AND">
+                      <ScalarOperator>
+                        <Compare CompareOp="EQ">
+                          <ScalarOperator>
+                            <Intrinsic FunctionName="datepart">
+                              <ScalarOperator>
+                                <Const ConstValue="(0)"></Const>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="InvoiceDate"></ColumnReference>
+                                </Identifier>
+                              </ScalarOperator>
+                            </Intrinsic>
+                          </ScalarOperator>
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Column="@Year"></ColumnReference>
+                            </Identifier>
+                          </ScalarOperator>
+                        </Compare>
+                      </ScalarOperator>
+                      <ScalarOperator>
+                        <Compare CompareOp="EQ">
+                          <ScalarOperator>
+                            <Intrinsic FunctionName="datepart">
+                              <ScalarOperator>
+                                <Const ConstValue="(2)"></Const>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Database="[LegacyDotNetInvoiceLab]" Schema="[dbo]" Table="[Invoices]" Column="InvoiceDate"></ColumnReference>
+                                </Identifier>
+                              </ScalarOperator>
+                            </Intrinsic>
+                          </ScalarOperator>
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Column="@Month"></ColumnReference>
+                            </Identifier>
+                          </ScalarOperator>
+                        </Compare>
+                      </ScalarOperator>
+                    </Logical>
+                  </ScalarOperator>
+                </Predicate>
+              </IndexScan>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@Month" ParameterDataType="int" ParameterCompiledValue="(3)" ParameterRuntimeValue="(3)"></ColumnReference>
+              <ColumnReference Column="@Year" ParameterDataType="int" ParameterCompiledValue="(2026)" ParameterRuntimeValue="(2026)"></ColumnReference>
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>
