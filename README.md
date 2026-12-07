@@ -55,3 +55,7 @@ The script compares each rendered table row in order against [the expected resul
 The script runs the same SQL files used by the apps and verifies the same ordered March results. With 100,005 invoices and the same covering index, `YEAR` and `MONTH` produced an index scan with **1,165 logical reads**. The parameterised half-open range produced an index seek with **4 logical reads**. See the [SQL comparison and actual plans](docs/sql-comparison.md) for the measurement and plan refresh command.
 
 The verified local run used IIS Express 10 with .NET Framework 4.8.1, ASP.NET Core 10 and SQL Server 2022 Express. Both reports passed all four month checks and the invalid-parameter checks.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
